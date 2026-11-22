@@ -93,6 +93,14 @@ ul.tight{margin:0;padding-left:20px}
 <li>Limits: tested on one fictional ward's letters; real letters vary by city. It is a reading aid, not legal advice.</li>
 </ul></div>
 </div>
+
+<h2>What happens next</h2>
+<div class="card"><ul class="tight">
+<li><b>Real readers.</b> Eight international students at my university each read five test letters with and without Letter Lens; I record whether they name the right action and deadline, and how long it takes. Their mistakes become new test cases.</li>
+<li><b>More cities.</b> A new city's letters go into the test set first; it ships only when hand-off recall stays at 100%.</li>
+<li><b>Cost.</b> About 2,500 input and 400 output tokens per letter: US$0.009 on Claude Sonnet, US$0.0005 on Claude Haiku. 1,000 letters a month on Haiku costs under S$1.</li>
+<li><b>Keeping it safe.</b> Every rule change is rerun on all 44 letters; a change that adds a false hand-off or misses a risky letter is not shipped.</li>
+</ul></div>
 <p class="note" style="margin-top:24px">Built with Claude Code and Claude. Author's decisions: the user group, the letter set and its risky cases, the success targets, and every rule change between versions.</p>
 </main>
 <script>
