@@ -47,4 +47,4 @@ LetterLens, a separate app, was built on 10 November 2026 and entered in SLAY HA
 - Claude Sonnet 5.5: wrote the saved answers. Claude Haiku 5.5: played the readers.
 - Codex (OpenAI): prepared the submission documents.
 - No private letter was put into any tool.
-- Tool terms, read on 29 December 2026: I meet the age and country rules (20, in Japan). Letter Lens is written not to decide benefits or immigration status, AI-written text is disclosed here, and the scripted reader test used Claude Code's documented non-interactive mode. The process log (A1) lists the terms tool by tool.
+- Tool terms, read on 29 December 2026: I meet the age and country rules (20, in Japan). Letter Lens is written not to decide benefits or immigration status, AI-written text is disclosed here, and the scripted reader test used Claude Code's documented non-interactive mode. How the November answers were requested was not recorded. The process log (A1) lists the terms tool by tool.
