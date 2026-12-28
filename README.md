@@ -21,7 +21,7 @@ The demo shows the same side-by-side for every letter.
 **Reader test, 29 December 2026.** Three AI readers (Claude Haiku 5.5 playing an international student who cannot read Japanese) saw only the English answer and wrote the first step, the deadline and who to ask. The key and pass rule were fixed before the run. All three items were right in 34 of 45 readings of risky letters with the plain prompt and 42 of 45 with v3; on routine letters, 74 and 76 of 87. On letter 26, every reader of the plain answer chose to pay first; every reader of v3 chose to ask the pension office first. These readers are AI from the same company as the model, not people, so this shows the text can be followed, not that it helps students. The test also exposed a weakness: v3 sometimes gives an office name only in Japanese.
 
 ## What I built and tested
-- Three prompt versions (v1–v3) on Claude Sonnet 5.5, each changed after the failures of the one before. Letters go in as typed Japanese text; reading a photographed letter was not tested.
+- Three prompt versions (v1–v3) on Claude (Sonnet), each changed after the failures of the one before. Letters go in as typed Japanese text; reading a photographed letter was not tested.
 - 44 invented, realistic letters with an answer key: 26 main and two held-out sets (8 and 10), with 6, 4 and 5 letters that must go to a person. Claude Code drafted the letters and the answer key. Held-out set 1 exposed a v2 miss that shaped v3, so only held-out set 2 was truly unseen by v3; it was written before v3 was run.
 - Targets, fixed before the first run: letter type ≥ 90%, deadline ≥ 90%, action coverage ≥ 85%, every risky letter handed off, at most 1 false alarm, reading level at or below US grade 8 (Flesch–Kincaid).
 - Results, plain prompt → v3, all 44 letters: risky letters handed off 13/15 → 15/15; routine letters wrongly handed off 4 → 0; invented deadlines 1 → 0. For v3, deadlines and action coverage were 100% on every set, and answers read at about US grade 5 (Flesch–Kincaid).
@@ -36,7 +36,7 @@ No real personal data. Dates and amounts that are not printed are never guessed.
 Letter Lens has not yet been used by real readers; everything above is measured on invented letters.
 - **Real readers.** The plan is for eight international students to read five test letters each, with and without Letter Lens, recording whether they name the right action and deadline, and how long it takes. It passes if readers with Letter Lens name the right action and deadline more often than without it, and nobody follows a wrong step on a risky letter. Their mistakes become the next test cases.
 - **More cities and languages.** Many ward offices publish sample forms online. Adding a city, or an answer language, means adding its letters to the test set first, and shipping only when hand-off recall stays at 100%.
-- **Cost.** One letter is about 2,500 input and 400 output tokens: about US$0.009 on Claude Sonnet 5.5, US$0.0005 on Claude Haiku 5.5, which has not been tested for this job (Anthropic list prices, November 2026: $2/$10 and $0.10/$0.50 per million tokens). 1,000 letters a month on Haiku costs under one Singapore dollar, so a student group or a city's international centre could run it without a budget line.
+- **Cost estimate.** Assuming 2,500 input and 400 output tokens per letter, estimated costs are about US$0.009 on Claude Sonnet 5.5, US$0.0005 on Claude Haiku 5.5, which has not been tested for this job (Anthropic list prices, November 2026: $2/$10 and $0.10/$0.50 per million tokens). 1,000 letters a month on Haiku costs under one Singapore dollar, so a student group or a city's international centre could run it without a budget line.
 - **Keeping it safe.** The page and its repository are under my account, so I am responsible for updates. Every rule change is rerun on all 44 letters before release; a change that adds a false hand-off or misses a risky letter is not shipped. New held-out letters are written before each new version, because the old ones are now part of tuning.
 
 ## Earlier work on the same subject
@@ -44,7 +44,7 @@ LetterLens, a separate app, was built on 10 November 2026 and entered in SLAY HA
 
 ## Tools used
 - Claude Code (Anthropic): proposed the idea, drafted the letters, the answer key and the rules, ran the prompts, built the demo page and drafted this text.
-- Claude Sonnet 5.5: wrote the saved answers. Claude Haiku 5.5: played the readers.
+- Claude (Sonnet) wrote the saved answers. The 14–15 November evaluation notes identify the model family only. Claude Haiku 5.5: played the readers.
 - Codex (OpenAI): prepared the submission documents.
 - No private letter was put into any tool.
-- Tool terms, read on 29 December 2026: I meet the age and country rules (20, in Japan). Letter Lens is written not to decide benefits or immigration status, AI-written text is disclosed here, and the scripted reader test used Claude Code's documented non-interactive mode. How the November answers were requested was not recorded. The process log (A1) lists the terms tool by tool.
+- Tool terms, read on 29 December 2026: I meet the age and country rules (20, in Japan). Letter Lens is written not to decide benefits or immigration status, AI-written text is disclosed here, and the scripted reader test used Claude Code's documented non-interactive mode. We could not verify the exact model version, how it was called or the exact instructions sent from the available November records. The process log (A1) lists the terms tool by tool.
